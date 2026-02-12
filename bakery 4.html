@@ -1,0 +1,787 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Velvet Crumbs | Premium Custom Cakes in Trivandrum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --soft-pink: #f8cdda;
+            --ivory: #fdf6f0;
+            --warm-neutral: #e9e0d8;
+            --dark-warm: #5a4a42;
+            --accent-pink: #ec8c9d;
+            --text-dark: #3c3530;
+            --text-light: #7a6d63;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--ivory);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-pink);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            background-color: #e66b80;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            color: var(--text-dark);
+            border: 2px solid var(--accent-pink);
+            background: transparent;
+            margin-left: 16px;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent-pink);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--ivory) 0%, var(--soft-pink) 100%);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="white" opacity="0.1"/></svg>');
+            background-size: cover;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 280px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: var(--dark-warm);
+        }
+
+        .features li::before {
+            content: "✓";
+            background: var(--accent-pink);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Menu Section */
+        .menu-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .menu-card {
+            background: var(--ivory);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .menu-card .price {
+            color: var(--accent-pink);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 4px solid white;
+            border-radius: 12px;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Testimonials */
+        .testimonials-carousel {
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-slide {
+            padding: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 12px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--warm-neutral);
+            cursor: pointer;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent-pink);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 25px;
+            background: var(--ivory);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            max-width: 280px;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: var(--accent-pink);
+            color: white;
+            border-radius: 50%;
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(to right, var(--soft-pink), var(--ivory));
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .contact h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-btn {
+            font-size: 1.2rem;
+            padding: 18px 40px;
+            margin: 20px 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 50%;
+            color: var(--accent-pink);
+            font-size: 1.4rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--accent-pink);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .map-placeholder {
+            margin-top: 40px;
+            background: var(--white);
+            height: 200px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Sticky WhatsApp CTA */
+        .whatsapp-sticky {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-pink);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 6px 20px rgba(236, 140, 157, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(236, 140, 157, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(236, 140, 157, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 140, 157, 0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step {
+                width: 100%;
+                max-width: none;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .contact {
+                padding: 60px 0;
+            }
+        }
+
+        /* Fade-in Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>Custom Cakes in Trivandrum for Every Celebration</h1>
+                <p>Freshly baked, beautifully designed, delivered with love</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/919876543210" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                    </a>
+                    <a href="#menu" class="btn btn-secondary">See Menu</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about fade-in" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1606312619070-778b9de9c9c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600&q=80" alt="Velvet Crumbs Cakes">
+                </div>
+                <div class="about-text">
+                    <h2>About Velvet Crumbs</h2>
+                    <p>Founded in the heart of Trivandrum, Velvet Crumbs is a passion project turned premium home bakery. Every cake is crafted with locally sourced ingredients, attention to detail, and a whole lot of love.</p>
+                    <p>From birthdays to weddings, we believe your celebrations deserve a sweet touch that’s as unique as you are.</p>
+                    <ul class="features">
+                        <li>Fresh Ingredients — Farm-fresh eggs, real butter, seasonal fruits</li>
+                        <li>Custom Designs — Tailored to your theme, colors, and vision</li>
+                        <li>On-Time Delivery — Across Trivandrum, with care and punctuality</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu fade-in" id="menu">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 10px;">Our Cake Menu</h2>
+            <p style="text-align: center; color: var(--text-light); max-width: 600px; margin: 0 auto 30px;">
+                Handcrafted with premium ingredients and endless creativity
+            </p>
+            <div class="menu-cards">
+                <div class="menu-card">
+                    <h3>Birthday Cakes</h3>
+                    <div class="price">Starting ₹1,200</div>
+                </div>
+                <div class="menu-card">
+                    <h3>Wedding Cakes</h3>
+                    <div class="price">Starting ₹4,500</div>
+                </div>
+                <div class="menu-card">
+                    <h3>Cupcakes</h3>
+                    <div class="price">₹450 each</div>
+                </div>
+                <div class="menu-card">
+                    <h3>Custom Theme Cakes</h3>
+                    <div class="price">Starting ₹1,800</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery fade-in" id="gallery">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 30px;">Sweet Creations</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600&q=80">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&q=80" alt="Cake 1">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1603537862638-f4c54b7f3025?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600&q=80">
+                    <img src="https://images.unsplash.com/photo-1603537862638-f4c54b7f3025?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&q=80" alt="Cake 2">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1604382716563-23769b0e3a72?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600&q=80">
+                    <img src="https://images.unsplash.com/photo-1604382716563-23769b0e3a72?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&q=80" alt="Cake 3">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600&q=80">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&q=80" alt="Cake 4">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1606312619070-778b9de9c9c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600&q=80">
+                    <img src="https://images.unsplash.com/photo-1606312619070-778b9de9c9c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&q=80" alt="Cake 5">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1585345560118-7e4a4f7a9a1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600&q=80">
+                    <img src="https://images.unsplash.com/photo-1585345560118-7e4a4f7a9a1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&q=80" alt="Cake 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img src="" id="lightbox-img">
+    </div>
+
+    <!-- Testimonials -->
+    <section class="testimonials fade-in" id="testimonials">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 30px;">Loved by Trivandrum</h2>
+            <div class="testimonials-carousel">
+                <div class="testimonial-slide active">
+                    <p class="testimonial-text">“My daughter’s birthday cake was a dream! So moist, beautifully decorated, and delivered right on time. Will order again!”</p>
+                    <p class="testimonial-author">— Priya S., Kowdiar</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">“Velvet Crumbs made our small wedding so special. The cake was not just stunning—it tasted incredible!”</p>
+                    <p class="testimonial-author">— Arjun & Meera, Vattiyoorkavu</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">“Ordered cupcakes for my office—everyone raved about them! Perfectly baked and wrapped with such care.”</p>
+                    <p class="testimonial-author">— Nithin R., Technopark</p>
+                </div>
+            </div>
+            <div class="carousel-nav" id="carousel-nav">
+                <span class="carousel-dot active" data-index="0"></span>
+                <span class="carousel-dot" data-index="1"></span>
+                <span class="carousel-dot" data-index="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works fade-in" id="how-it-works">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 10px;">How It Works</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 30px;">Simple, sweet, and seamless</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Select Design</h3>
+                    <p>Browse our menu or share your custom idea</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>WhatsApp Message</h3>
+                    <p>Send us your order details via WhatsApp</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Confirm & Enjoy</h3>
+                    <p>We bake, deliver, and you celebrate!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Order -->
+    <section class="contact fade-in" id="contact">
+        <div class="container">
+            <h2>Ready to Sweeten Your Celebration?</h2>
+            <a href="https://wa.me/919876543210" class="btn btn-primary contact-btn">
+                <i class="fab fa-whatsapp"></i> Order Now on WhatsApp
+            </a>
+            <div class="social-links">
+                <a href="https://instagram.com/velvetcrrumbs" class="social-link" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            <div class="map-placeholder">
+                Serving all of Trivandrum • Delivery within city limits
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky WhatsApp CTA -->
+    <a href="https://wa.me/919876543210" class="whatsapp-sticky" aria-label="Order on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade-in on scroll
+        const fadeInSection = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeInSection.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Gallery Lightbox
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeLightbox = document.querySelector('.close-lightbox');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const src = item.getAttribute('data-src');
+                lightboxImg.src = src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeLightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Testimonial Carousel
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                showSlide(parseInt(dot.getAttribute('data-index')));
+            });
+        });
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 6000);
+    </script>
+</body>
+</html>
